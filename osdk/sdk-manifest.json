@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-273-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2732",
+  "ontologySha256": "adc89827b96e8e4f94173c06b0963b4441d8fc18ec1e11e353211dc320fb6a1c",
+  "ontologyMetadataSha256": "1d184582aecc13c732c11eecf12244ca7f15a77ea1f8d56e035a46bc8eb7188d",
+  "sdkTreeSha256": "93c21d948f2eb1e0677c4c2f0e6938d5bee18c6b91a7f4587282372d6652b8b9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "04ac4b3cd4d32d73621df0a7e2a92d9f894e7060780a7703b146aa57a6f8812e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4b2463e2c1300971a979c2f5924cb39c5b19a6e5fa8181315d6ff14c4b4f71f1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "525380edd5f4837985b12567ad2986b6a9202bdf16c8251af774b11ee140980b"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "9bad6ed9c7e1e7797ba368137b4f1e82ed6e485e0e75f0b9a2f240550c901fb2"
+    },
+    {
+      "path": "sdk/ontology/actions/executeRobotTensileTest.ts",
+      "sha256": "4fde067c057083a001be31418a23470f6abd4359c666ff0f099a55c2caa2de9e"
+    },
+    {
+      "path": "sdk/ontology/actions/issueHarnessCertificate.ts",
+      "sha256": "d4aa251fba142006879c6233b62ba6c06491cdcfab5e76674e5ec4b2ea33b41a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCableBatch.ts",
+      "sha256": "9cdbda3d1a5132009ccefd551c4793a3c73992ff0dfcdfe58787ad02d76c23e7"
+    },
+    {
+      "path": "sdk/ontology/actions/runEndOfLineScreening.ts",
+      "sha256": "54d11750ab6374f3894b4907239e95db58c6dd6345a51ebf6881bfbaecf01c34"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyHarnessEvidence.ts",
+      "sha256": "58603274a05c79fa5f81b80c095c62d5909388cb90df277422585ff6983d4af4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "87b6d6ad30fac8c6a222862b46e242bfba27486124486b8c3fb30b206dc1480d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "770ae70ecd70a693ecdbc93f61e483f7b4459ca152bc9b94320d202548493573"
+    },
+    {
+      "path": "sdk/ontology/objects/CableBatchIntake.ts",
+      "sha256": "c42fc596d9eebee4a243e724c1a31869f0e9708f8bcc3e20270e1f6835843c5c"
+    },
+    {
+      "path": "sdk/ontology/objects/EndOfLineScreening.ts",
+      "sha256": "84bd45eb1afe73c679734f78ab94660d0c2e25c92d7f1a0ea6d05f1be07374e9"
+    },
+    {
+      "path": "sdk/ontology/objects/HarnessCertificate.ts",
+      "sha256": "7199ed6e791b524e34b62c0b90f9ca1b1aeb6c5cfb8b2935258e361afb0536d1"
+    },
+    {
+      "path": "sdk/ontology/objects/HarnessStandardEvidence.ts",
+      "sha256": "19b94728c66a1ee4134df9c8f3127f84ca70709265db1b9c1fff0652f7ecf2a7"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionPhase.ts",
+      "sha256": "2be4f3ee41fb61e4dde09a0cc3369ee832e50dc57cf10beeb71dc922307e85c0"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotTensilePullTest.ts",
+      "sha256": "0ccdfe46f7cb8e9d49350da855519d2ef28fa950dfbd51de6af8e5d8530ebde5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
