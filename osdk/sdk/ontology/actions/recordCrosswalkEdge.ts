@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerCableBatch {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    batchCode: {
-      displayName: 'BatchCode';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,17 +29,17 @@ export namespace registerCableBatch {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,29 +53,35 @@ export namespace registerCableBatch {
       nullable: false;
       type: 'string';
     };
-    intakeTimestamp: {
-      displayName: 'IntakeTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    isicCode: {
-      displayName: 'IsicCode';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    materialGrade: {
-      displayName: 'MaterialGrade';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    quantityMeters: {
-      displayName: 'QuantityMeters';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace registerCableBatch {
   };
 
   /**
-   * Creates a new CableBatchIntake record when raw material arrives at the plant, assigning a batch code and recording material grade and quantity.
+   * Record a verified crosswalk edge from ISIC-2732.
    */
   export interface Params {
-    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batchCode: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly materialGrade: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityMeters?: ActionParam.PrimitiveType<'double'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace registerCableBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new CableBatchIntake record when raw material arrives at the plant, assigning a batch code and recording material grade and quantity.
+     * Record a verified crosswalk edge from ISIC-2732.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerCableBatch.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerCableBatch.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new CableBatchIntake record when raw material arrives at the plant, assigning a batch code and recording material grade and quantity.
+ * Record a verified crosswalk edge from ISIC-2732.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [active]
- * @param {ActionParam.PrimitiveType<"string">} batchCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} intakeTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [isicCode]
- * @param {ActionParam.PrimitiveType<"string">} materialGrade
- * @param {ActionParam.PrimitiveType<"double">} [quantityMeters]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerCableBatch extends ActionDefinition<registerCableBatch.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerCableBatch';
-    description: 'Creates a new CableBatchIntake record when raw material arrives at the plant, assigning a batch code and recording material grade and quantity.';
-    displayName: 'Register Cable Batch';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-2732.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      CableBatchIntake: {
+      Isic2732CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerCableBatch.ParamsDefinition;
-    rid: 'ri.action.register-cable-batch';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-cable-batch';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: registerCableBatch.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'registerCableBatch';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'register-cable-batch';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerCableBatch: registerCableBatch = {
-  apiName: 'registerCableBatch',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'register-cable-batch',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CableBatchIntake } from './CableBatchIntake.js';
+import type { Isic2732SchemeEntry } from './Isic2732SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionPhase {
+export namespace Isic2732Receipt {
   export type PropertyKeys =
-    | 'completedTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGated'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'startedTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedBatches: CableBatchIntake.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2732SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace ProductionPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace ProductionPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsGated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly startedTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ProductionPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionPhase, ProductionPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2732Receipt, Isic2732Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionPhase.Props = keyof ProductionPhase.Props,
-  > = $Osdk.Instance<ProductionPhase, OPTIONS, K>;
+    K extends keyof Isic2732Receipt.Props = keyof Isic2732Receipt.Props,
+  > = $Osdk.Instance<Isic2732Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionPhase.Props = keyof ProductionPhase.Props,
+    K extends keyof Isic2732Receipt.Props = keyof Isic2732Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionPhase extends $ObjectTypeDefinition {
+export interface Isic2732Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2732Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionPhase.ObjectSet;
-    props: ProductionPhase.Props;
-    linksType: ProductionPhase.Links;
-    strictProps: ProductionPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionPhase';
-    description: 'A discrete phase in the manufacturing workflow (intake, assembly, screening, testing, certification) tracked via the langgraph StateGraph.';
-    displayName: 'Production Phase';
+    objectSet: Isic2732Receipt.ObjectSet;
+    props: Isic2732Receipt.Props;
+    linksType: Isic2732Receipt.Links;
+    strictProps: Isic2732Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2732Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2732.';
+    displayName: 'ISIC-2732 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedBatches: $ObjectMetadata.Link<CableBatchIntake, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2732SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGated'
+       *   display name: 'OntologyVerificationState'
        */
-      isGated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'ReceiptId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedTimestamp'
+       *   display name: 'RootCid'
        */
-      startedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ProductionPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionPhase';
+    rid: 'ri.Isic2732Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionPhase = {
+export const Isic2732Receipt = {
   type: 'object',
-  apiName: 'ProductionPhase',
+  apiName: 'Isic2732Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionPhase',
+    rid: 'ri.Isic2732Receipt',
   },
-} satisfies ProductionPhase & { internalDoNotUseMetadata: { rid: string } } as ProductionPhase;
+} satisfies Isic2732Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2732Receipt;

@@ -1,23 +1,16 @@
-export {
-  advanceProductionPhase,
-  executeRobotTensileTest,
-  issueHarnessCertificate,
-  registerCableBatch,
-  runEndOfLineScreening,
-  verifyHarnessEvidence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CableBatchIntake,
-  EndOfLineScreening,
-  HarnessCertificate,
-  HarnessStandardEvidence,
-  ProductionPhase,
-  RobotTensilePullTest,
+  RepositoryAnchor,
+  Isic2732ConceptNode,
+  Isic2732CrosswalkEdge,
+  Isic2732Receipt,
+  Isic2732SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
