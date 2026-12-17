@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HarnessStandardEvidence } from './HarnessStandardEvidence.js';
-import type { EndOfLineScreening } from './EndOfLineScreening.js';
-import type { ProductionPhase } from './ProductionPhase.js';
+import type { Isic2732ConceptNode } from './Isic2732ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CableBatchIntake {
+export namespace Isic2732CrosswalkEdge {
   export type PropertyKeys =
-    | 'active'
-    | 'batchCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isicCode'
-    | 'materialGrade'
-    | 'quantityMeters'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceRecords: HarnessStandardEvidence.ObjectSet;
-    readonly governingPhase: $SingleLinkAccessor<ProductionPhase>;
-    readonly screeningRecords: EndOfLineScreening.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2732ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +58,15 @@ export namespace CableBatchIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +82,33 @@ export namespace CableBatchIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityMeters'
+     *   display name: 'TargetConceptCode'
      */
-    readonly quantityMeters: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace CableBatchIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CableBatchIntake, CableBatchIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2732CrosswalkEdge, Isic2732CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CableBatchIntake.Props = keyof CableBatchIntake.Props,
-  > = $Osdk.Instance<CableBatchIntake, OPTIONS, K>;
+    K extends keyof Isic2732CrosswalkEdge.Props = keyof Isic2732CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2732CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CableBatchIntake.Props = keyof CableBatchIntake.Props,
+    K extends keyof Isic2732CrosswalkEdge.Props = keyof Isic2732CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CableBatchIntake extends $ObjectTypeDefinition {
+export interface Isic2732CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CableBatchIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2732CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CableBatchIntake.ObjectSet;
-    props: CableBatchIntake.Props;
-    linksType: CableBatchIntake.Links;
-    strictProps: CableBatchIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CableBatchIntake';
-    description: 'A production batch of wire or cable entering the manufacturing line, tracked from raw material receipt through completion.';
-    displayName: 'Cable Batch Intake';
+    objectSet: Isic2732CrosswalkEdge.ObjectSet;
+    props: Isic2732CrosswalkEdge.Props;
+    linksType: Isic2732CrosswalkEdge.Links;
+    strictProps: Isic2732CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2732CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2732 concepts to external registries.';
+    displayName: 'ISIC-2732 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,30 @@ export interface CableBatchIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceRecords: $ObjectMetadata.Link<HarnessStandardEvidence, true>;
-      governingPhase: $ObjectMetadata.Link<ProductionPhase, false>;
-      screeningRecords: $ObjectMetadata.Link<EndOfLineScreening, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2732ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'ConceptNodeId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface CableBatchIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +217,33 @@ export interface CableBatchIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityMeters'
+       *   display name: 'TargetConceptCode'
        */
-      quantityMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface CableBatchIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CableBatchIntake';
+    rid: 'ri.Isic2732CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CableBatchIntake = {
+export const Isic2732CrosswalkEdge = {
   type: 'object',
-  apiName: 'CableBatchIntake',
+  apiName: 'Isic2732CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CableBatchIntake',
+    rid: 'ri.Isic2732CrosswalkEdge',
   },
-} satisfies CableBatchIntake & { internalDoNotUseMetadata: { rid: string } } as CableBatchIntake;
+} satisfies Isic2732CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2732CrosswalkEdge;
